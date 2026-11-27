@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETIVOZA STUDIO — Projektowanie stron internetowych w HTML</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='40' height='40' rx='12' fill='%230b1429' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M13 30V14L29 30V14' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='31' cy='13' r='3' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060c1a',
+                            900: '#0b1429',
+                            850: '#101d3a',
+                            800: '#16264a',
+                            700: '#1f3566'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060c1a;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.16), transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.11), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(30, 58, 138, 0.2), transparent 55%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(11, 20, 41, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-card {
+            background: linear-gradient(160deg, rgba(22, 38, 74, 0.65) 0%, rgba(11, 20, 41, 0.9) 100%);
+            border: 1px solid rgba(96, 165, 250, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(96, 165, 250, 0.42);
+            box-shadow: 0 14px 32px -12px rgba(2, 6, 23, 0.7);
+        }
+        .text-navy-gradient {
+            background: linear-gradient(135deg, #ffffff 25%, #93c5fd 65%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+            transition: all 0.22s ease;
+        }
+        .primary-btn:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+
+    <!-- Nawigacja -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-blue-300/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="netivozaLogoGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="55%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="40" height="40" rx="12" fill="#0b1429" stroke="url(#netivozaLogoGrad)" stroke-width="2"/>
+                    <path d="M13 30V14L29 30V14" stroke="url(#netivozaLogoGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="31" cy="13" r="3" fill="#38bdf8"/>
+                </svg>
+                <span class="font-display text-xl sm:text-2xl font-bold tracking-wider text-white">
+                    NETIVOZA <span class="text-sky-400 text-sm sm:text-base font-semibold tracking-widest">STUDIO</span>
+                </span>
+            </a>
+
+            <button id="menuToggle" class="md:hidden px-3 py-2 rounded-xl bg-blue-500/10 border border-blue-400/20 text-sky-300 text-lg cursor-pointer">☰</button>
+
+            <nav id="navigation" class="hidden md:flex flex-col md:flex-row items-center gap-3 md:gap-6 absolute md:static top-20 left-4 right-4 md:top-auto md:left-auto md:right-auto p-5 md:p-0 rounded-2xl md:rounded-none bg-navy-900/95 md:bg-transparent border border-blue-400/20 md:border-none z-50">
+                <a href="#" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">Start</a>
+                <a href="#features" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">Oferta</a>
+                <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">Portfolio</a>
+                <a href="#announcements" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">Ogłoszenia</a>
+                <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">FAQ</a>
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-sky-300 transition">Kontakt</a>
+                <button id="openAdminBtn" type="button" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/25 text-sm font-medium text-sky-200 cursor-pointer transition">
+                    <span>Panel zespołu</span>
+                    <span id="unreadBadge" class="hidden px-2 py-0.5 text-xs font-bold rounded-full bg-sky-400 text-navy-950">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="min-h-[74vh] flex flex-col items-center justify-center text-center px-5 sm:px-8 py-20">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-xs sm:text-sm text-sky-300 mb-7">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span>NETIVOZA STUDIO &bull; Nowoczesne Strony Tworzone w HTML</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 text-navy-gradient">
+                Strony, które budują Twój biznes.
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 font-light">
+                W <strong class="text-white font-medium">NETIVOZA STUDIO</strong> nasze strony są robione w czystym <strong class="text-sky-300 font-semibold">HTML</strong> — dzięki czemu działają błyskawicznie, są lekkie, niezawodne i dopasowane dokładnie do Twoich potrzeb.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="primary-btn px-8 py-4 rounded-2xl font-semibold text-base">
+                    Skontaktuj się z nami
+                </a>
+                <a href="#portfolio" class="px-8 py-4 rounded-2xl font-medium text-slate-200 bg-blue-950/60 hover:bg-blue-900/60 border border-blue-400/20 text-base transition">
+                    Zobacz realizacje
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Oferta -->
+    <section id="features" class="py-20 px-5 sm:px-8 border-t border-blue-300/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">NETIVOZA STUDIO</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Nasze usługi WWW</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-sky-300 font-display font-bold mb-5">01</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Projektowanie UI/UX</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Indywidualny wygląd dopasowany do branży, czytelna nawigacja i pełna responsywność na telefonach oraz komputerach.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-sky-300 font-display font-bold mb-5">02</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Czysty HTML i szybkie SEO</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Nasze strony są pisane w czystym HTML — bez ciężkich wtyczek, co zapewnia błyskawiczne wczytywanie i wysoką wydajność w wyszukiwarkach.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-sky-300 font-display font-bold mb-5">03</div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Sklepy i formularze</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Wdrożenia ofert, formularzy zapytań, rezerwacji oraz paneli do wygodnego zarządzania zgłoszeniami i ogłoszeniami.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-20 px-5 sm:px-8 border-t border-blue-300/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Wybrane projekty</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Portfolio</h2>
+                </div>
+                <div id="portfolioFilters" class="flex flex-wrap gap-2">
+                    <button data-pcat="ALL" class="p-filter px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer">Wszystkie</button>
+                    <button data-pcat="Strona firmowa" class="p-filter px-4 py-2 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Strony firmowe</button>
+                    <button data-pcat="Sklep internetowy" class="p-filter px-4 py-2 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Sklepy</button>
+                    <button data-pcat="Redesign strony" class="p-filter px-4 py-2 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Redesign</button>
+                </div>
+            </div>
+            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Ogłoszenia -->
+    <section id="announcements" class="py-20 px-5 sm:px-8 border-t border-blue-300/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Aktualności</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Ogłoszenia NETIVOZA STUDIO</h2>
+                </div>
+                <button type="button" id="openAnnAdminBtn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/25 text-xs font-semibold text-sky-200 cursor-pointer transition">
+                    + Zarządzaj ogłoszeniami
+                </button>
+            </div>
+            <div id="announcementsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-5 sm:px-8 border-t border-blue-300/10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Pytania i odpowiedzi</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">FAQ</h2>
+            </div>
+            <div class="space-y-3" id="faqList">
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-white cursor-pointer">
+                        <span>W jakiej technologii tworzone są Wasze strony?</span>
+                        <span class="faq-icon text-sky-400 text-lg">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                        Wszystkie nasze strony są robione w czystym <strong class="text-white">HTML</strong> (wraz z nowoczesnym CSS i JavaScriptem). Dzięki temu nie wymagają ciężkich systemów, otwierają się błyskawicznie i są tanie w utrzymaniu na każdym hostingu.
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-white cursor-pointer">
+                        <span>Ile trwa stworzenie strony internetowej?</span>
+                        <span class="faq-icon text-sky-400 text-lg">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                        Prosta strona firmowa w HTML powstaje zazwyczaj w 5–10 dni roboczych, a bardziej rozbudowane serwisy w 2–3 tygodnie, w zależności od zakresu materiałów.
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-white cursor-pointer">
+                        <span>Czy otrzymam pełne prawa do plików HTML po zakończeniu prac?</span>
+                        <span class="faq-icon text-sky-400 text-lg">+</span>
+                    </button>
+                    <div class="faq-body hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                        Tak — po rozliczeniu projektu otrzymujesz kompletne pliki HTML, style oraz grafiki na własność i możesz je umieścić na dowolnym serwerze.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="contact" class="py-20 px-5 sm:px-8 border-t border-blue-300/10">
+        <div class="max-w-3xl mx-auto glass-panel rounded-3xl p-8 sm:p-10 shadow-xl">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white text-center mb-2">Wyślij wiadomość</h2>
+            <p class="text-slate-300 text-center mb-8">Wiadomość trafi do wybranej kategorii w panelu NETIVOZA STUDIO.</p>
+
+            <form id="contactForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input id="clientName" type="text" placeholder="Twoje imię / firma" required class="w-full px-4 py-3.5 rounded-2xl bg-navy-950/90 border border-blue-400/20 text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition">
+                    <input id="clientEmail" type="email" placeholder="Twój e-mail" required class="w-full px-4 py-3.5 rounded-2xl bg-navy-950/90 border border-blue-400/20 text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition">
+                </div>
+
+                <select id="clientCategory" required class="w-full px-4 py-3.5 rounded-2xl bg-navy-950 border border-blue-400/20 text-slate-200 focus:outline-none focus:border-sky-400 transition">
+                    <option value="Strona firmowa">Kategoria: Strona firmowa (HTML)</option>
+                    <option value="Sklep internetowy">Kategoria: Sklep internetowy (HTML)</option>
+                    <option value="Redesign strony">Kategoria: Redesign strony (HTML)</option>
+                    <option value="Wsparcie i rozbudowa">Kategoria: Wsparcie i rozbudowa</option>
+                </select>
+
+                <textarea id="clientMessage" rows="4" placeholder="Treść wiadomości..." required class="w-full px-4 py-3.5 rounded-2xl bg-navy-950/90 border border-blue-400/20 text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition"></textarea>
+
+                <button type="submit" class="w-full primary-btn py-4 rounded-2xl font-semibold text-base cursor-pointer">
+                    Wyślij wiadomość
+                </button>
+            </form>
+            <p id="contactStatus" class="mt-4 text-center text-sm font-medium text-sky-300"></p>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="border-t border-blue-300/10 py-12 px-5 text-center bg-navy-950/90">
+        <div class="inline-flex items-center justify-center gap-3">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="netivozaFooterGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="55%" stop-color="#2563eb"/>
+                        <stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="40" height="40" rx="12" fill="#0b1429" stroke="url(#netivozaFooterGrad)" stroke-width="2"/>
+                <path d="M13 30V14L29 30V14" stroke="url(#netivozaFooterGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="31" cy="13" r="3" fill="#38bdf8"/>
+            </svg>
+            <span class="font-display text-2xl font-bold text-white">NETIVOZA <span class="text-sky-400">STUDIO</span></span>
+        </div>
+        <p class="text-xs text-sky-300/80 mt-2">Strony internetowe tworzone w czystym HTML</p>
+        <p class="text-xs text-slate-400 mt-1">© 2026 NETIVOZA STUDIO. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+    <!-- Modal szczegółów projektu z Portfolio -->
+    <div id="projectModal" class="hidden fixed inset-0 z-[95] bg-navy-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-xl glass-panel rounded-3xl border border-blue-400/25 p-6 sm:p-8 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="projModalCat" class="text-xs font-semibold uppercase tracking-wider text-sky-400"></span>
+                    <h3 id="projModalTitle" class="font-display text-2xl font-bold text-white mt-1"></h3>
+                </div>
+                <button id="closeProjectModal" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+            </div>
+            <p id="projModalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div id="projModalMeta" class="text-xs text-sky-200 bg-navy-950/80 p-3.5 rounded-xl border border-blue-400/15"></div>
+            <div class="pt-2 flex justify-end">
+                <a href="#contact" id="projContactLink" class="primary-btn px-5 py-2.5 rounded-xl text-xs font-semibold">Zapytaj o podobny projekt</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL ZESPOŁU: PERSONEL / ADMIN / DEWELOPER + TAJNE KONTO WŁAŚCICIELA -->
+    <!-- ===================================================================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-[100] bg-navy-950/90 backdrop-blur-lg flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="w-full max-w-5xl glass-panel rounded-3xl border border-blue-400/25 overflow-hidden my-6 shadow-2xl">
+            <div class="px-6 py-4 border-b border-blue-300/10 flex items-center justify-between bg-navy-900">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                    <h3 class="font-display text-lg font-bold text-white">NETIVOZA STUDIO — Panel Zespołu</h3>
+                    <span id="currentRoleBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/30"></span>
+                </div>
+                <button id="closeAdminModal" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer transition">✕</button>
+            </div>
+
+            <!-- Logowanie (Personel, Admin, Deweloper; tajne konto owner nie wyświetla się nigdzie) -->
+            <div id="loginBox" class="p-8 sm:p-12 max-w-md mx-auto text-center">
+                <h4 class="font-display text-2xl font-bold text-white mb-5">Logowanie do panelu</h4>
+
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-navy-950 border border-blue-400/20 mb-5">
+                    <button type="button" data-role="staff" class="role-select-btn py-2 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer transition">Personel</button>
+                    <button type="button" data-role="admin" class="role-select-btn py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white cursor-pointer transition">Admin</button>
+                    <button type="button" data-role="dev" class="role-select-btn py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white cursor-pointer transition">Deweloper</button>
+                </div>
+
+                <form id="loginForm" autocomplete="off" class="space-y-4">
+                    <input id="passwordField" type="password" autocomplete="off" placeholder="Wpisz hasło dostępu" required class="w-full px-4 py-3.5 rounded-2xl bg-navy-950 border border-blue-400/20 text-white text-center placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                    <button type="submit" class="w-full primary-btn py-3.5 rounded-2xl font-semibold cursor-pointer">Wejdź do panelu</button>
+                </form>
+                <p id="loginError" class="text-xs text-rose-400 mt-3 min-h-[1rem]"></p>
+            </div>
+
+            <!-- Panel po zalogowaniu -->
+            <div id="dashboardBox" class="hidden p-5 sm:p-7 space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-blue-400/15">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Wszystkie zgłoszenia</div>
+                        <div id="statTotalMsgs" class="font-display text-2xl font-bold text-white mt-0.5">0</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-sky-400/25">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-300">Nowe / Nieprzeczytane</div>
+                        <div id="statUnreadMsgs" class="font-display text-2xl font-bold text-sky-400 mt-0.5">0</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-blue-400/15">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Opublikowane wpisy</div>
+                        <div id="statTotalAnns" class="font-display text-2xl font-bold text-white mt-0.5">0</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-blue-400/15">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Główna kategoria</div>
+                        <div id="statTopCat" class="font-display text-sm font-bold text-slate-200 mt-1.5 truncate">—</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-blue-300/10">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="showMessagesTab" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer">Wiadomości i CRM</button>
+                        <button id="showCalcTab" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Kalkulator i rabat %</button>
+                        <button id="showAnnouncementsTab" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Ogłoszenia</button>
+                        <button id="showBackupTab" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Kopia JSON</button>
+                        <button id="showDevTab" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Narzędzia Dev</button>
+                    </div>
+                    <button id="logoutBtn" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer transition">Wyloguj</button>
+                </div>
+
+                <div id="roleNoticeBanner" class="hidden p-3 rounded-xl bg-blue-500/10 border border-blue-400/20 text-xs text-sky-200"></div>
+
+                <!-- ZAKŁADKA 1: WIADOMOŚCI + STATUSY + NOTATKI + WYSYŁKA ZE SWOJEGO KONTA -->
+                <div id="messagesTabContent" class="space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div id="categoryFilterBar" class="flex flex-wrap gap-1.5">
+                            <button data-cat="ALL" class="cat-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer">Wszystkie</button>
+                            <button data-cat="Strona firmowa" class="cat-filter px-3 py-1.5 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Strona firmowa</button>
+                            <button data-cat="Sklep internetowy" class="cat-filter px-3 py-1.5 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Sklep internetowy</button>
+                            <button data-cat="Redesign strony" class="cat-filter px-3 py-1.5 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Redesign strony</button>
+                            <button data-cat="Wsparcie i rozbudowa" class="cat-filter px-3 py-1.5 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer">Wsparcie i rozbudowa</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="msgSearchInput" type="search" placeholder="Szukaj klienta lub treści..." class="px-3.5 py-1.5 rounded-xl bg-navy-950 border border-blue-400/20 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            <button id="markAllReadBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 cursor-pointer">Oznacz wszystkie jako przeczytane</button>
+                        </div>
+                    </div>
+
+                    <div id="adminMessagesContainer" class="space-y-4 max-h-[52vh] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- ZAKŁADKA 2: KALKULATOR WYCEN + RABAT PROCENTOWY -->
+                <div id="calcTabContent" class="hidden space-y-6 max-h-[58vh] overflow-y-auto pr-1">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 space-y-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Kwota bazowa lub typ projektu (HTML)</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <button type="button" data-type="Pakiet startowy HTML" data-price="700" data-days="5" class="calc-type text-left p-3.5 rounded-xl border border-sky-400 bg-sky-500/15 cursor-pointer transition">
+                                        <div class="font-semibold text-xs text-white">Pakiet startowy HTML</div>
+                                        <div class="text-[11px] text-sky-300 mt-0.5">700 zł &bull; ~5 dni</div>
+                                    </button>
+                                    <button type="button" data-type="Strona firmowa HTML" data-price="1800" data-days="7" class="calc-type text-left p-3.5 rounded-xl border border-blue-400/20 bg-navy-950 cursor-pointer transition">
+                                        <div class="font-semibold text-xs text-white">Strona firmowa HTML</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">1 800 zł &bull; ~7 dni</div>
+                                    </button>
+                                    <button type="button" data-type="Sklep / oferta HTML" data-price="3500" data-days="14" class="calc-type text-left p-3.5 rounded-xl border border-blue-400/20 bg-navy-950 cursor-pointer transition">
+                                        <div class="font-semibold text-xs text-white">Sklep / oferta HTML</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">3 500 zł &bull; ~14 dni</div>
+                                    </button>
+                                    <button type="button" data-type="Redesign strony HTML" data-price="1400" data-days="6" class="calc-type text-left p-3.5 rounded-xl border border-blue-400/20 bg-navy-950 cursor-pointer transition">
+                                        <div class="font-semibold text-xs text-white">Redesign strony HTML</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">1 400 zł &bull; ~6 dni</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customBasePriceInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Kwota wyjściowa (zł)</label>
+                                    <input id="customBasePriceInput" type="number" min="0" step="10" value="700" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-blue-400/20 text-sm text-white focus:outline-none focus:border-sky-400">
+                                </div>
+                                <div>
+                                    <label for="discountPercentInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Rabat (%)</label>
+                                    <input id="discountPercentInput" type="number" min="0" max="100" step="1" value="50" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-blue-400/20 text-sm text-white focus:outline-none focus:border-sky-400">
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Szybki wybór rabatu</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" data-discount="0" class="quick-disc-btn px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 cursor-pointer">0%</button>
+                                    <button type="button" data-discount="10" class="quick-disc-btn px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 cursor-pointer">10%</button>
+                                    <button type="button" data-discount="20" class="quick-disc-btn px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 cursor-pointer">20%</button>
+                                    <button type="button" data-discount="30" class="quick-disc-btn px-3 py-1.5 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-200 cursor-pointer">30%</button>
+                                    <button type="button" data-discount="50" class="quick-disc-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/20 border border-sky-400/40 text-sky-200 cursor-pointer">50%</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    <label for="pagesSlider">Dopłaty za dodatkowe podstrony (powyżej 3)</label>
+                                    <span id="pagesCountText" class="text-sky-300">3 podstrony</span>
+                                </div>
+                                <input id="pagesSlider" type="range" min="1" max="15" value="3" class="w-full accent-sky-400 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Dodatki</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                                    <label class="flex items-center gap-2 p-3 rounded-xl bg-navy-950 border border-blue-400/20 cursor-pointer">
+                                        <input type="checkbox" class="calc-extra accent-sky-400" data-name="SEO i statystyki" data-price="500" data-days="2">
+                                        <span>SEO i statystyki (+500 zł)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-xl bg-navy-950 border border-blue-400/20 cursor-pointer">
+                                        <input type="checkbox" class="calc-extra accent-sky-400" data-name="Teksty na stronę" data-price="600" data-days="2">
+                                        <span>Teksty na stronę (+600 zł)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-xl bg-navy-950 border border-blue-400/20 cursor-pointer">
+                                        <input type="checkbox" class="calc-extra accent-sky-400" data-name="Animacje UI" data-price="400" data-days="2">
+                                        <span>Animacje UI (+400 zł)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-xl bg-navy-950 border border-blue-400/20 cursor-pointer">
+                                        <input type="checkbox" id="rushMode" class="accent-sky-400">
+                                        <span>Tryb EKSPRES (+25%)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 p-5 rounded-2xl bg-navy-950 border border-sky-400/25 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="text-xs uppercase tracking-widest text-sky-400 font-semibold">Cena po rabacie</div>
+                                <div id="estimateFinalPrice" class="font-display text-3xl font-bold text-white mt-1">350 zł</div>
+                                <div id="estimateOriginalPrice" class="text-xs text-slate-400 line-through mt-0.5">Przed rabatem: 700 zł</div>
+                                <div id="estimateDiscountAmount" class="text-xs text-sky-300 font-medium mt-1">Zniżka 50%: -350 zł</div>
+                                <div id="estimateDays" class="text-xs text-slate-300 mt-1">Czas realizacji: ok. 5 dni</div>
+                                <ul id="estimateBreakdown" class="mt-3 pt-3 border-t border-blue-300/10 space-y-1 text-xs text-slate-300"></ul>
+                            </div>
+                            <button type="button" id="copyEstimateBtn" class="w-full primary-btn py-2.5 rounded-xl font-semibold text-xs cursor-pointer">
+                                Kopiuj wycenę z rabatem
+                            </button>
+                            <div id="copyEstimateStatus" class="text-center text-[11px] text-sky-300 min-h-[1rem]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZAKŁADKA 3: OGŁOSZENIA -->
+                <div id="announcementsTabContent" class="hidden space-y-6 max-h-[58vh] overflow-y-auto pr-1">
+                    <form id="announcementForm" class="p-5 rounded-2xl bg-navy-950/90 border border-blue-400/20 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 id="annFormHeading" class="font-display text-base font-bold text-white">Nowe ogłoszenie (tekst + zdjęcie)</h4>
+                            <button type="button" id="cancelEditAnnBtn" class="hidden text-xs text-slate-400 hover:text-white cursor-pointer">Anuluj edycję</button>
+                        </div>
+                        <input type="hidden" id="editingAnnId" value="">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input id="annTitle" type="text" placeholder="Tytuł ogłoszenia" required class="px-4 py-2.5 rounded-xl bg-navy-900 border border-blue-400/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            <input id="annAuthor" type="text" value="Zespół NETIVOZA STUDIO" required class="px-4 py-2.5 rounded-xl bg-navy-900 border border-blue-400/20 text-sm text-white focus:outline-none focus:border-sky-400">
+                        </div>
+                        <textarea id="annText" rows="3" placeholder="Treść ogłoszenia..." required class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-blue-400/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Zdjęcie z pliku</label>
+                                <input id="annFile" type="file" accept="image/*" class="w-full text-xs text-slate-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Lub link URL do zdjęcia</label>
+                                <input id="annUrl" type="url" placeholder="https://..." class="w-full px-4 py-2 rounded-xl bg-navy-900 border border-blue-400/20 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+
+                        <label id="annPinWrapper" class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input id="annPinned" type="checkbox" class="accent-sky-400">
+                            <span>Przypnij ogłoszenie na górze strony</span>
+                        </label>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <span id="annFeedback" class="text-xs text-sky-300"></span>
+                            <button id="annSubmitBtn" type="submit" class="primary-btn px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Opublikuj ogłoszenie</button>
+                        </div>
+                    </form>
+
+                    <div id="adminAnnouncementsContainer" class="space-y-3"></div>
+                </div>
+
+                <!-- ZAKŁADKA 4: KOPIA ZAPASOWA JSON -->
+                <div id="backupTabContent" class="hidden space-y-4">
+                    <div class="p-6 rounded-2xl bg-navy-950 border border-blue-400/20 space-y-4">
+                        <h4 class="font-display text-base font-bold text-white">Kopia zapasowa danych NETIVOZA STUDIO</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Pobierz plik JSON zawierający wiadomości klientów, notatki, statusy oraz ogłoszenia ze zdjęciami, aby zachować je na dysku lub przenieść na inne urządzenie.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button id="exportBackupBtn" type="button" class="primary-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                                Pobierz kopię (.json)
+                            </button>
+                            <label class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-blue-400/25 text-xs font-semibold text-sky-200 cursor-pointer transition">
+                                Wczytaj kopię z pliku (.json)
+                                <input id="importBackupInput" type="file" accept="application/json" class="hidden">
+                            </label>
+                        </div>
+                        <p id="backupStatus" class="text-xs text-sky-300 min-h-[1rem]"></p>
+                    </div>
+                </div>
+
+                <!-- ZAKŁADKA 5: NARZĘDZIA DEWELOPERSKIE -->
+                <div id="devTabContent" class="hidden space-y-4">
+                    <div class="p-6 rounded-2xl bg-navy-950 border border-blue-400/20 space-y-4">
+                        <h4 class="font-display text-base font-bold text-white">Diagnostyka i pamięć lokalna (NETIVOZA STUDIO)</h4>
+                        <div id="devDiagnosticsBox" class="p-4 rounded-xl bg-navy-900 border border-blue-300/10 text-xs font-mono text-sky-200 space-y-1"></div>
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button id="refreshDevDiagBtn" type="button" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-blue-400/25 text-xs font-semibold text-sky-200 cursor-pointer">
+                                Odśwież diagnostykę
+                            </button>
+                            <button id="resetDemoDataBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-semibold text-rose-200 cursor-pointer">
+                                Wyczyść dane testowe (reset)
+                            </button>
+                        </div>
+                        <p id="devStatusMsg" class="text-xs text-sky-300 min-h-[1rem]"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ROLE_PASSWORDS = {
+                staff: 'staff',
+                admin: 'codex',
+                dev: 'dewek',
+                owner: 'STRONKA'
+            };
+
+            const MSG_KEY = 'netivoza_studio_msgs_v14';
+            const ANN_KEY = 'netivoza_studio_anns_v14';
+            const ROLE_SESSION_KEY = 'netivoza_studio_role_v14';
+
+            const PORTFOLIO_ITEMS = [
+                {
+                    id: 'p1',
+                    title: 'Nordic Timber — Strona firmowa HTML',
+                    category: 'Strona firmowa',
+                    time: '7 dni roboczych',
+                    short: 'Nowoczesna wizytówka producenta stolarki napisana w czystym HTML z formularzem zapytań.',
+                    details: 'Projekt stworzony w HTML z naciskiem na szybkie ładowanie, przejrzystą prezentację oferty oraz pełną responsywność na telefonach.'
+                },
+                {
+                    id: 'p2',
+                    title: 'Kawa & Rytuał — Sklep HTML',
+                    category: 'Sklep internetowy',
+                    time: '14 dni roboczych',
+                    short: 'Lekki katalog i sklep z kawą speciality z wygodnym filtrowaniem asortymentu.',
+                    details: 'Wdrożenie skupiało się na przejrzystej ścieżce zakupowej, kartach produktów z opisem profili smakowych oraz szybkim kontakcie.'
+                },
+                {
+                    id: 'p3',
+                    title: 'Kancelaria Prawna — Redesign HTML',
+                    category: 'Redesign strony',
+                    time: '6 dni roboczych',
+                    short: 'Odświeżenie przestarzałego serwisu do nowoczesnego, granatowo-białego układu w HTML.',
+                    details: 'Uporządkowanie struktury specjalizacji, poprawa czytelności typografii oraz wyraźne wezwania do kontaktu.'
+                }
+            ];
+
+            let selectedLoginRole = 'staff';
+            let activeCategory = 'ALL';
+            let activePortfolioCat = 'ALL';
+            let searchQuery = '';
+            let photoDataUrl = '';
+            const replyDrafts = {};
+            const replyNotices = {};
+
+            const getRole = () => sessionStorage.getItem(ROLE_SESSION_KEY) || '';
+            const hasElevatedRights = () => ['admin', 'dev', 'owner'].includes(getRole());
+            const isLoggedIn = () => Boolean(getRole());
+
+            // Menu mobilne
+            const menuToggle = document.getElementById('menuToggle');
+            const navigation = document.getElementById('navigation');
+            menuToggle?.addEventListener('click', () => {
+                navigation.classList.toggle('hidden');
+                navigation.classList.toggle('flex');
+            });
+
+            // FAQ akordeon
+            document.querySelectorAll('.faq-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const body = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isOpen = !body.classList.contains('hidden');
+                    body.classList.toggle('hidden', isOpen);
+                    if (icon) icon.textContent = isOpen ? '+' : '−';
+                });
+            });
+
+            // Portfolio
+            function renderPortfolio() {
+                const list = PORTFOLIO_ITEMS.filter(item => activePortfolioCat === 'ALL' || item.category === activePortfolioCat);
+                document.getElementById('portfolioGrid').innerHTML = list.map(item => `
+                    <article onclick="openProjectDetails('${item.id}')" class="glass-card rounded-3xl p-7 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-sky-400 font-medium mb-3">
+                                <span>${esc(item.category)}</span>
+                                <span class="text-slate-400">${esc(item.time)}</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">${esc(item.title)}</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">${esc(item.short)}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-blue-300/10 text-xs font-semibold text-sky-300">
+                            Zobacz szczegóły →
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            document.querySelectorAll('.p-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activePortfolioCat = btn.dataset.pcat;
+                    document.querySelectorAll('.p-filter').forEach(b => b.className = 'p-filter px-4 py-2 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer');
+                    btn.className = 'p-filter px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer';
+                    renderPortfolio();
+                });
+            });
+
+            const projectModal = document.getElementById('projectModal');
+            window.openProjectDetails = (id) => {
+                const item = PORTFOLIO_ITEMS.find(p => p.id === id);
+                if (!item) return;
+                document.getElementById('projModalCat').textContent = item.category;
+                document.getElementById('projModalTitle').textContent = item.title;
+                document.getElementById('projModalDesc').textContent = item.details;
+                document.getElementById('projModalMeta').textContent = `Technologia: HTML • Czas realizacji: ${item.time}`;
+                projectModal.classList.remove('hidden');
+            };
+            document.getElementById('closeProjectModal').addEventListener('click', () => projectModal.classList.add('hidden'));
+            document.getElementById('projContactLink').addEventListener('click', () => projectModal.classList.add('hidden'));
+            renderPortfolio();
+
+            // Dane
+            const loadMsgs = () => JSON.parse(localStorage.getItem(MSG_KEY) || '[]');
+            const saveMsgs = (data) => {
+                localStorage.setItem(MSG_KEY, JSON.stringify(data));
+                refreshBadge();
+                refreshStats();
+            };
+
+            const defaultAnns = [{
+                id: 'init-1',
+                title: 'Start NETIVOZA STUDIO',
+                author: 'Zespół NETIVOZA STUDIO',
+                text: 'Nowa odsłona strony wykonana w czystym HTML jest już dostępna. Zapraszamy do kontaktu i wyceny projektu.',
+                image: '',
+                pinned: true,
+                date: new Date().toLocaleDateString('pl-PL')
+            }];
+            const loadAnns = () => JSON.parse(localStorage.getItem(ANN_KEY) || 'null') || defaultAnns;
+            const saveAnns = (data) => {
+                localStorage.setItem(ANN_KEY, JSON.stringify(data));
+                renderPublicAnns();
+                renderAdminAnns();
+                refreshStats();
+            };
+
+            function refreshBadge() {
+                const badge = document.getElementById('unreadBadge');
+                const unread = isLoggedIn() ? loadMsgs().filter(m => !m.read).length : 0;
+                if (unread > 0) {
+                    badge.textContent = unread;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            function refreshStats() {
+                const msgs = loadMsgs();
+                const anns = loadAnns();
+                document.getElementById('statTotalMsgs').textContent = msgs.length;
+                document.getElementById('statUnreadMsgs').textContent = msgs.filter(m => !m.read).length;
+                document.getElementById('statTotalAnns').textContent = anns.length;
+
+                if (msgs.length === 0) {
+                    document.getElementById('statTopCat').textContent = 'Brak danych';
+                } else {
+                    const counts = {};
+                    msgs.forEach(m => { counts[m.category] = (counts[m.category] || 0) + 1; });
+                    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+                    document.getElementById('statTopCat').textContent = `${top[0]} (${top[1]})`;
+                }
+            }
+
+            refreshBadge();
+
+            // Kalkulator z rabatem procentowym
+            let basePrice = 700, baseDays = 5, projectType = 'Pakiet startowy HTML';
+            const customBasePriceInput = document.getElementById('customBasePriceInput');
+            const discountPercentInput = document.getElementById('discountPercentInput');
+            const pagesSlider = document.getElementById('pagesSlider');
+            const rushMode = document.getElementById('rushMode');
+
+            document.querySelectorAll('.calc-type').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.calc-type').forEach(b => b.className = 'calc-type text-left p-3.5 rounded-xl border border-blue-400/20 bg-navy-950 cursor-pointer transition');
+                    btn.className = 'calc-type text-left p-3.5 rounded-xl border border-sky-400 bg-sky-500/15 cursor-pointer transition';
+                    projectType = btn.dataset.type;
+                    basePrice = Number(btn.dataset.price);
+                    baseDays = Number(btn.dataset.days);
+                    customBasePriceInput.value = basePrice;
+                    calcUpdate();
+                });
+            });
+
+            document.querySelectorAll('.quick-disc-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    discountPercentInput.value = btn.dataset.discount;
+                    calcUpdate();
+                });
+            });
+
+            function calcUpdate() {
+                const chosenBase = Math.max(0, Number(customBasePriceInput.value) || 0);
+                const discountPct = Math.min(100, Math.max(0, Number(discountPercentInput.value) || 0));
+                const pages = Number(pagesSlider.value);
+
+                document.getElementById('pagesCountText').textContent = `${pages} ${pages === 1 ? 'podstrona' : pages < 5 ? 'podstrony' : 'podstron'}`;
+
+                const extraPagesCost = Math.max(0, pages - 3) * 200;
+                let extrasCost = 0;
+                let days = baseDays + Math.floor(Math.max(0, pages - 3) * 0.5);
+                const extras = [];
+
+                document.querySelectorAll('.calc-extra:checked').forEach(ch => {
+                    extrasCost += Number(ch.dataset.price);
+                    days += Number(ch.dataset.days);
+                    extras.push(ch.dataset.name);
+                });
+
+                let grossTotal = chosenBase + extraPagesCost + extrasCost;
+                if (rushMode.checked) {
+                    grossTotal = Math.round(grossTotal * 1.25);
+                    days = Math.max(2, Math.ceil(days * 0.75));
+                }
+
+                const discountAmount = Math.round((grossTotal * discountPct) / 100);
+                const finalPrice = Math.max(0, grossTotal - discountAmount);
+
+                document.getElementById('estimateFinalPrice').textContent = `${finalPrice.toLocaleString('pl-PL')} zł`;
+                document.getElementById('estimateOriginalPrice').textContent = `Przed rabatem: ${grossTotal.toLocaleString('pl-PL')} zł`;
+                document.getElementById('estimateDiscountAmount').textContent = `Zniżka ${discountPct}%: -${discountAmount.toLocaleString('pl-PL')} zł`;
+                document.getElementById('estimateDays').textContent = `Czas realizacji: ok. ${days} dni${rushMode.checked ? ' (EKSPRES)' : ''}`;
+
+                document.getElementById('estimateBreakdown').innerHTML = [
+                    `<li>• Pakiet / kwota: <strong class="text-white">${esc(projectType)} (${chosenBase.toLocaleString('pl-PL')} zł)</strong></li>`,
+                    `<li>• Podstrony: <strong class="text-white">${pages}</strong>${extraPagesCost > 0 ? ` (+${extraPagesCost.toLocaleString('pl-PL')} zł)` : ''}</li>`,
+                    ...extras.map(e => `<li>• Dodatek: ${esc(e)}</li>`),
+                    `<li>• Rabat: <strong class="text-sky-300">${discountPct}% (-${discountAmount.toLocaleString('pl-PL')} zł)</strong></li>`
+                ].join('');
+
+                return { grossTotal, discountPct, discountAmount, finalPrice, days, pages, extras };
+            }
+
+            [customBasePriceInput, discountPercentInput, pagesSlider].forEach(el => el.addEventListener('input', calcUpdate));
+            rushMode.addEventListener('change', calcUpdate);
+            document.querySelectorAll('.calc-extra').forEach(c => c.addEventListener('change', calcUpdate));
+            calcUpdate();
+
+            document.getElementById('copyEstimateBtn').addEventListener('click', () => {
+                const res = calcUpdate();
+                const summary = `NETIVOZA STUDIO — ${projectType}: ${res.finalPrice.toLocaleString('pl-PL')} zł po rabacie ${res.discountPct}% (z ${res.grossTotal.toLocaleString('pl-PL')} zł, zniżka -${res.discountAmount.toLocaleString('pl-PL')} zł), ${res.pages} podstron, dodatki: ${res.extras.join(', ') || 'brak'}, ~${res.days} dni.`;
+                navigator.clipboard?.writeText(summary);
+                const statusEl = document.getElementById('copyEstimateStatus');
+                statusEl.textContent = '✓ Skopiowano wycenę z rabatem';
+                setTimeout(() => { statusEl.textContent = ''; }, 2500);
+            });
+
+            // Formularz kontaktowy
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msgs = loadMsgs();
+                msgs.unshift({
+                    id: Date.now().toString(),
+                    name: document.getElementById('clientName').value.trim(),
+                    email: document.getElementById('clientEmail').value.trim(),
+                    category: document.getElementById('clientCategory').value,
+                    message: document.getElementById('clientMessage').value.trim(),
+                    date: new Date().toLocaleString('pl-PL'),
+                    read: false,
+                    status: 'Nowe',
+                    note: ''
+                });
+                saveMsgs(msgs);
+                document.getElementById('contactStatus').textContent = '✓ Wiadomość została wysłana.';
+                e.target.reset();
+            });
+
+            // Publiczne ogłoszenia
+            function renderPublicAnns() {
+                const anns = [...loadAnns()].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+                document.getElementById('announcementsGrid').innerHTML = anns.map(a => `
+                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between ${a.pinned ? 'ring-1 ring-sky-400/50' : ''}">
+                        <div>
+                            ${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" class="w-full h-48 object-cover border-b border-blue-300/10">` : ''}
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2 text-xs text-sky-400 mb-2">
+                                    <span>${esc(a.date)} &bull; ${esc(a.author)}</span>
+                                    ${a.pinned ? '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[10px] font-semibold">Przypięte</span>' : ''}
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-2">${esc(a.title)}</h3>
+                                <p class="text-sm text-slate-300 whitespace-pre-line">${esc(a.text)}</p>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+            renderPublicAnns();
+
+            // Panel zespołu + role + tajne konto
+            const adminModal = document.getElementById('adminModal');
+            const loginBox = document.getElementById('loginBox');
+            const dashboardBox = document.getElementById('dashboardBox');
+            const currentRoleBadge = document.getElementById('currentRoleBadge');
+            const roleNoticeBanner = document.getElementById('roleNoticeBanner');
+            const passwordField = document.getElementById('passwordField');
+            const loginError = document.getElementById('loginError');
+
+            const ROLE_LABELS = {
+                staff: 'Rola: Personel',
+                admin: 'Rola: Admin',
+                dev: 'Rola: Deweloper',
+                owner: 'Właściciel — pełny dostęp'
+            };
+
+            function clearLoginInputs() {
+                if (passwordField) {
+                    passwordField.value = '';
+                    passwordField.blur();
+                }
+                if (loginError) {
+                    loginError.textContent = '';
+                }
+            }
+
+            document.querySelectorAll('.role-select-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedLoginRole = btn.dataset.role;
+                    document.querySelectorAll('.role-select-btn').forEach(b => {
+                        b.className = 'role-select-btn py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white cursor-pointer transition';
+                    });
+                    btn.className = 'role-select-btn py-2 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer transition';
+                    clearLoginInputs();
+                });
+            });
+
+            function applyRolePermissions() {
+                const role = getRole();
+                const elevated = hasElevatedRights();
+
+                ['showBackupTab', 'showDevTab'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('hidden', !elevated);
+                });
+
+                const annTabBtn = document.getElementById('showAnnouncementsTab');
+                if (annTabBtn) {
+                    annTabBtn.textContent = role === 'staff' ? 'Ogłoszenia (Personel)' : 'Ogłoszenia';
+                }
+
+                const pinWrapper = document.getElementById('annPinWrapper');
+                const pinCheckbox = document.getElementById('annPinned');
+                if (pinWrapper && pinCheckbox) {
+                    pinWrapper.classList.toggle('hidden', !elevated);
+                    if (!elevated) pinCheckbox.checked = false;
+                }
+
+                if (role && ROLE_LABELS[role]) {
+                    currentRoleBadge.textContent = ROLE_LABELS[role];
+                    currentRoleBadge.classList.remove('hidden');
+                } else {
+                    currentRoleBadge.classList.add('hidden');
+                }
+
+                if (role === 'staff') {
+                    roleNoticeBanner.textContent = 'Rola Personel: obsługa zgłoszeń klientów ze swojego konta pocztowego, kalkulator wycen z rabatem oraz dodawanie ogłoszeń.';
+                    roleNoticeBanner.classList.remove('hidden');
+                } else {
+                    roleNoticeBanner.classList.add('hidden');
+                }
+            }
+
+            function openModal(tab = 'msgs') {
+                adminModal.classList.remove('hidden');
+                if (isLoggedIn()) {
+                    loginBox.classList.add('hidden');
+                    dashboardBox.classList.remove('hidden');
+                    applyRolePermissions();
+                    refreshStats();
+                    const safeTab = (!hasElevatedRights() && ['backup', 'dev'].includes(tab)) ? 'msgs' : tab;
+                    switchTab(safeTab);
+                } else {
+                    loginBox.classList.remove('hidden');
+                    dashboardBox.classList.add('hidden');
+                    currentRoleBadge.classList.add('hidden');
+                    loginBox.dataset.tab = tab;
+                    clearLoginInputs();
+                }
+            }
+
+            document.getElementById('openAdminBtn').addEventListener('click', () => openModal('msgs'));
+            document.getElementById('openAnnAdminBtn').addEventListener('click', () => openModal('anns'));
+            document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
+
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const enteredPass = passwordField.value;
+                let matchedRole = '';
+
+                if (enteredPass === ROLE_PASSWORDS.owner) {
+                    matchedRole = 'owner';
+                } else if (enteredPass === ROLE_PASSWORDS[selectedLoginRole]) {
+                    matchedRole = selectedLoginRole;
+                }
+
+                if (matchedRole) {
+                    sessionStorage.setItem(ROLE_SESSION_KEY, matchedRole);
+                    passwordField.value = '';
+                    loginError.textContent = '';
+                    refreshBadge();
+                    refreshStats();
+                    applyRolePermissions();
+                    loginBox.classList.add('hidden');
+                    dashboardBox.classList.remove('hidden');
+                    const requestedTab = loginBox.dataset.tab || 'msgs';
+                    const safeTab = (!hasElevatedRights() && ['backup', 'dev'].includes(requestedTab)) ? 'msgs' : requestedTab;
+                    switchTab(safeTab);
+                } else {
+                    loginError.textContent = 'Nieprawidłowe hasło.';
+                }
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                sessionStorage.removeItem(ROLE_SESSION_KEY);
+                document.getElementById('loginForm')?.reset();
+                clearLoginInputs();
+                refreshBadge();
+                currentRoleBadge.classList.add('hidden');
+                dashboardBox.classList.add('hidden');
+                loginBox.classList.remove('hidden');
+                setTimeout(clearLoginInputs, 0);
+            });
+
+            function switchTab(tab) {
+                if (!hasElevatedRights() && ['backup', 'dev'].includes(tab)) {
+                    tab = 'msgs';
+                }
+
+                const tabs = {
+                    msgs: ['messagesTabContent', 'showMessagesTab'],
+                    calc: ['calcTabContent', 'showCalcTab'],
+                    anns: ['announcementsTabContent', 'showAnnouncementsTab'],
+                    backup: ['backupTabContent', 'showBackupTab'],
+                    dev: ['devTabContent', 'showDevTab']
+                };
+
+                Object.entries(tabs).forEach(([key, [contentId, btnId]]) => {
+                    const active = key === tab;
+                    document.getElementById(contentId).classList.toggle('hidden', !active);
+                    document.getElementById(btnId).className = `px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer ${active ? 'bg-sky-500 text-navy-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`;
+                });
+
+                if (tab === 'anns') renderAdminAnns();
+                if (tab === 'msgs') renderAdminMsgs();
+                if (tab === 'dev') renderDevDiagnostics();
+            }
+
+            document.getElementById('showMessagesTab').addEventListener('click', () => switchTab('msgs'));
+            document.getElementById('showCalcTab').addEventListener('click', () => switchTab('calc'));
+            document.getElementById('showAnnouncementsTab').addEventListener('click', () => switchTab('anns'));
+            document.getElementById('showBackupTab').addEventListener('click', () => switchTab('backup'));
+            document.getElementById('showDevTab').addEventListener('click', () => switchTab('dev'));
+
+            // Diagnostyka Dev / Właściciel
+            function renderDevDiagnostics() {
+                const msgsCount = loadMsgs().length;
+                const annsCount = loadAnns().length;
+                document.getElementById('devDiagnosticsBox').innerHTML = [
+                    `<div>stack: HTML + Tailwind CSS + Vanilla JS</div>`,
+                    `<div>role: ${esc(getRole() || 'brak')}</div>`,
+                    `<div>storage_keys: ${MSG_KEY}, ${ANN_KEY}</div>`,
+                    `<div>messages_count: ${msgsCount} | announcements_count: ${annsCount}</div>`,
+                    `<div>viewport: ${window.innerWidth}x${window.innerHeight}</div>`
+                ].join('');
+            }
+
+            document.getElementById('refreshDevDiagBtn').addEventListener('click', () => {
+                renderDevDiagnostics();
+                document.getElementById('devStatusMsg').textContent = '✓ Odświeżono diagnostykę.';
+            });
+
+            document.getElementById('resetDemoDataBtn').addEventListener('click', () => {
+                if (!hasElevatedRights()) return;
+                localStorage.removeItem(MSG_KEY);
+                localStorage.removeItem(ANN_KEY);
+                refreshBadge();
+                refreshStats();
+                renderPublicAnns();
+                renderAdminAnns();
+                renderAdminMsgs();
+                renderDevDiagnostics();
+                document.getElementById('devStatusMsg').textContent = '✓ Wyczyszczono lokalne zgłoszenia i przywrócono domyślne ogłoszenia.';
+            });
+
+            // Filtrowanie i wyszukiwanie wiadomości
+            document.querySelectorAll('.cat-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    document.querySelectorAll('.cat-filter').forEach(b => b.className = 'cat-filter px-3 py-1.5 rounded-xl text-xs bg-white/5 text-slate-300 hover:text-white cursor-pointer');
+                    btn.className = 'cat-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-navy-950 cursor-pointer';
+                    renderAdminMsgs();
+                });
+            });
+
+            document.getElementById('msgSearchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderAdminMsgs();
+            });
+
+            document.getElementById('markAllReadBtn').addEventListener('click', () => {
+                saveMsgs(loadMsgs().map(m => ({ ...m, read: true })));
+                renderAdminMsgs();
+            });
+
+            function buildReplyTemplate(type, clientName, category) {
+                const firstName = (clientName || 'Kliencie').split(' ')[0];
+                const footer = `\n\nPozdrawiamy,\nZespół NETIVOZA STUDIO`;
+                if (type === 'confirm') {
+                    return `Cześć ${firstName},\n\ndziękujemy za wiadomość w NETIVOZA STUDIO dotyczącą kategorii "${category}". Zapoznaliśmy się ze zgłoszeniem i wrócimy z odpowiedzią najszybciej jak to możliwe.${footer}`;
+                }
+                if (type === 'estimate') {
+                    return `Cześć ${firstName},\n\nprzygotowaliśmy wstępną propozycję strony w HTML dla kategorii "${category}" w NETIVOZA STUDIO. Napisz proszę, czy pasuje Ci taki zakres i termin realizacji.${footer}`;
+                }
+                return `Cześć ${firstName},\n\ndziękujemy za kontakt z NETIVOZA STUDIO. Aby precyzyjnie dopasować wycenę strony w HTML dla kategorii "${category}", podaj proszę orientacyjną liczbę podstron oraz oczekiwany termin wdrożenia.${footer}`;
+            }
+
+            function renderAdminMsgs() {
+                const canDelete = hasElevatedRights();
+                const list = loadMsgs().filter(m => {
+                    const matchCat = activeCategory === 'ALL' || m.category === activeCategory;
+                    const matchSearch = !searchQuery ||
+                        m.name.toLowerCase().includes(searchQuery) ||
+                        m.email.toLowerCase().includes(searchQuery) ||
+                        m.message.toLowerCase().includes(searchQuery) ||
+                        (m.note && m.note.toLowerCase().includes(searchQuery));
+                    return matchCat && matchSearch;
+                });
+
+                const container = document.getElementById('adminMessagesContainer');
+                if (!list.length) {
+                    container.innerHTML = '<div class="text-center py-8 text-sm text-slate-400">Brak wiadomości spełniających kryteria.</div>';
+                    return;
+                }
+
+                const statuses = ['Nowe', 'Wycena wysłana', 'W realizacji', 'Zakończone'];
+
+                container.innerHTML = list.map(m => {
+                    const draftText = replyDrafts[m.id] ?? buildReplyTemplate('confirm', m.name, m.category);
+                    const noticeText = replyNotices[m.id] || '';
+                    return `
+                        <div class="p-4 rounded-2xl border ${m.read ? 'bg-navy-950/80 border-blue-400/15' : 'bg-sky-500/10 border-sky-400/40'} space-y-3">
+                            <div class="flex flex-wrap justify-between gap-2 text-xs">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-blue-500/20 text-sky-200 font-medium">${esc(m.category)}</span>
+                                    <strong class="text-white text-sm">${esc(m.name)}</strong>
+                                    <span class="text-slate-400">(${esc(m.email)})</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select onchange="updateMsgStatus('${m.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-navy-900 border border-blue-400/25 text-xs text-sky-200 focus:outline-none">
+                                        ${statuses.map(st => `<option value="${st}" ${(m.status || 'Nowe') === st ? 'selected' : ''}>Status: ${st}</option>`).join('')}
+                                    </select>
+                                    <span class="text-slate-400">${esc(m.date)}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-slate-200 whitespace-pre-line bg-navy-900/60 p-3 rounded-xl border border-blue-300/10">${esc(m.message)}</p>
+
+                            <input
+                                type="text"
+                                value="${esc(m.note || '')}"
+                                onchange="updateMsgNote('${m.id}', this.value)"
+                                placeholder="Prywatna notatka (np. rabat 50% -> 350 zł, termin 5 dni)..."
+                                class="w-full px-3 py-1.5 rounded-xl bg-navy-900/90 border border-blue-400/20 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400"
+                            >
+
+                            <!-- Wysyłka ze swojego własnego konta pocztowego -->
+                            <div class="p-3 rounded-xl bg-navy-900/80 border border-blue-400/20 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                    <span class="text-sky-300 font-medium">Odpowiedź z Twojego konta &rarr; ${esc(m.email)}</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <button type="button" onclick="applyReplyTemplate('${m.id}', 'confirm')" class="px-2 py-0.5 rounded bg-blue-500/15 hover:bg-blue-500/25 text-sky-200 cursor-pointer">Potwierdzenie</button>
+                                        <button type="button" onclick="applyReplyTemplate('${m.id}', 'estimate')" class="px-2 py-0.5 rounded bg-blue-500/15 hover:bg-blue-500/25 text-sky-200 cursor-pointer">Wycena</button>
+                                        <button type="button" onclick="applyReplyTemplate('${m.id}', 'clarify')" class="px-2 py-0.5 rounded bg-blue-500/15 hover:bg-blue-500/25 text-sky-200 cursor-pointer">Pytania</button>
+                                    </div>
+                                </div>
+                                <textarea
+                                    id="replyBody_${m.id}"
+                                    rows="4"
+                                    oninput="saveReplyDraft('${m.id}', this.value)"
+                                    class="w-full px-3 py-2 rounded-lg bg-navy-950 border border-blue-400/20 text-xs text-slate-200 focus:outline-none focus:border-sky-400"
+                                >${esc(draftText)}</textarea>
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" onclick="copyEmail('${esc(m.email)}')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">Kopiuj e-mail</button>
+                                        ${!m.read ? `<button type="button" onclick="markMsgRead('${m.id}')" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-200 cursor-pointer">Oznacz przeczytane</button>` : ''}
+                                        ${canDelete ? `<button type="button" onclick="delMsg('${m.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 cursor-pointer">Usuń</button>` : ''}
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" onclick="sendViaMailto('${m.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-100 text-xs font-medium cursor-pointer">
+                                            Program pocztowy ↗
+                                        </button>
+                                        <button type="button" onclick="sendViaGmail('${m.id}')" class="primary-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+                                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                                            </svg>
+                                            <span>Wyślij przez Gmail ↗</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                ${noticeText ? `<div class="text-[11px] text-sky-300">${esc(noticeText)}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.saveReplyDraft = (id, val) => {
+                replyDrafts[id] = val;
+            };
+
+            window.applyReplyTemplate = (id, type) => {
+                const msg = loadMsgs().find(m => m.id === id);
+                if (!msg) return;
+                const text = buildReplyTemplate(type, msg.name, msg.category);
+                replyDrafts[id] = text;
+                const area = document.getElementById(`replyBody_${id}`);
+                if (area) area.value = text;
+            };
+
+            window.sendViaGmail = (id) => {
+                const msg = loadMsgs().find(m => m.id === id);
+                if (!msg) return;
+                const area = document.getElementById(`replyBody_${id}`);
+                const bodyText = area ? area.value : (replyDrafts[id] || '');
+                const subject = `NETIVOZA STUDIO — ${msg.category}`;
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(msg.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+                window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+                replyNotices[id] = '✓ Otwarto okno Gmaila zalogowanego na Twoim koncie.';
+                saveMsgs(loadMsgs().map(m => m.id === id ? { ...m, read: true } : m));
+                renderAdminMsgs();
+            };
+
+            window.sendViaMailto = (id) => {
+                const msg = loadMsgs().find(m => m.id === id);
+                if (!msg) return;
+                const area = document.getElementById(`replyBody_${id}`);
+                const bodyText = area ? area.value : (replyDrafts[id] || '');
+                const subject = `NETIVOZA STUDIO — ${msg.category}`;
+                window.location.href = `mailto:${encodeURIComponent(msg.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+                replyNotices[id] = '✓ Otwarto domyślny program pocztowy na Twoim urządzeniu.';
+                saveMsgs(loadMsgs().map(m => m.id === id ? { ...m, read: true } : m));
+                renderAdminMsgs();
+            };
+
+            window.updateMsgStatus = (id, status) => {
+                saveMsgs(loadMsgs().map(m => m.id === id ? { ...m, status, read: true } : m));
+                renderAdminMsgs();
+            };
+            window.updateMsgNote = (id, note) => {
+                saveMsgs(loadMsgs().map(m => m.id === id ? { ...m, note } : m));
+            };
+            window.copyEmail = (email) => navigator.clipboard?.writeText(email);
+            window.markMsgRead = (id) => { saveMsgs(loadMsgs().map(m => m.id === id ? { ...m, read: true } : m)); renderAdminMsgs(); };
+            window.delMsg = (id) => {
+                if (!hasElevatedRights()) return;
+                saveMsgs(loadMsgs().filter(m => m.id !== id));
+                renderAdminMsgs();
+            };
+
+            // Dodawanie ogłoszeń
+            document.getElementById('annFile').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxW = 800;
+                        const scale = img.width > maxW ? maxW / img.width : 1;
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        photoDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            function resetAnnForm() {
+                document.getElementById('announcementForm').reset();
+                document.getElementById('editingAnnId').value = '';
+                document.getElementById('annAuthor').value = 'Zespół NETIVOZA STUDIO';
+                document.getElementById('annFormHeading').textContent = 'Nowe ogłoszenie (tekst + zdjęcie)';
+                document.getElementById('annSubmitBtn').textContent = 'Opublikuj ogłoszenie';
+                document.getElementById('cancelEditAnnBtn').classList.add('hidden');
+                photoDataUrl = '';
+            }
+
+            document.getElementById('cancelEditAnnBtn').addEventListener('click', resetAnnForm);
+
+            document.getElementById('announcementForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!isLoggedIn()) return;
+
+                const elevated = hasElevatedRights();
+                const editId = elevated ? document.getElementById('editingAnnId').value : '';
+                const title = document.getElementById('annTitle').value.trim();
+                const author = document.getElementById('annAuthor').value.trim();
+                const text = document.getElementById('annText').value.trim();
+                const pinned = elevated ? document.getElementById('annPinned').checked : false;
+                const urlInput = document.getElementById('annUrl').value.trim();
+
+                const anns = loadAnns();
+
+                try {
+                    if (editId) {
+                        saveAnns(anns.map(a => a.id !== editId ? a : {
+                            ...a,
+                            title,
+                            author,
+                            text,
+                            pinned,
+                            image: photoDataUrl || urlInput || a.image
+                        }));
+                        document.getElementById('annFeedback').textContent = '✓ Zaktualizowano ogłoszenie!';
+                    } else {
+                        anns.unshift({
+                            id: Date.now().toString(),
+                            title,
+                            author,
+                            text,
+                            pinned,
+                            image: photoDataUrl || urlInput,
+                            date: new Date().toLocaleDateString('pl-PL')
+                        });
+                        saveAnns(anns);
+                        document.getElementById('annFeedback').textContent = '✓ Dodano ogłoszenie!';
+                    }
+                    resetAnnForm();
+                } catch {
+                    document.getElementById('annFeedback').textContent = '⚠ Plik zdjęcia za duży — użyj mniejszego lub linku URL.';
+                }
+            });
+
+            function renderAdminAnns() {
+                const elevated = hasElevatedRights();
+                const anns = [...loadAnns()].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+                document.getElementById('adminAnnouncementsContainer').innerHTML = anns.map(a => `
+                    <div class="p-3.5 rounded-xl bg-navy-950 border ${a.pinned ? 'border-sky-400/40' : 'border-blue-400/15'} flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            ${a.image ? `<img src="${esc(a.image)}" class="w-11 h-11 rounded-lg object-cover shrink-0">` : ''}
+                            <div class="truncate">
+                                <div class="text-sm font-semibold text-white truncate">
+                                    ${a.pinned ? '<span class="text-sky-400 mr-1">★</span>' : ''}${esc(a.title)}
+                                </div>
+                                <div class="text-xs text-slate-400">${esc(a.date)} &bull; ${esc(a.author)}</div>
+                            </div>
+                        </div>
+                        ${elevated ? `
+                            <div class="flex items-center gap-2 text-xs">
+                                <button onclick="togglePinAnn('${a.id}')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 cursor-pointer">${a.pinned ? 'Odepnij' : 'Przypnij'}</button>
+                                <button onclick="editAnn('${a.id}')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 cursor-pointer">Edytuj</button>
+                                <button onclick="delAnn('${a.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 cursor-pointer">Usuń</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            window.togglePinAnn = (id) => { if (hasElevatedRights()) saveAnns(loadAnns().map(a => a.id === id ? { ...a, pinned: !a.pinned } : a)); };
+            window.editAnn = (id) => {
+                if (!hasElevatedRights()) return;
+                const item = loadAnns().find(a => a.id === id);
+                if (!item) return;
+                document.getElementById('editingAnnId').value = item.id;
+                document.getElementById('annTitle').value = item.title;
+                document.getElementById('annAuthor').value = item.author;
+                document.getElementById('annText').value = item.text;
+                document.getElementById('annPinned').checked = Boolean(item.pinned);
+                document.getElementById('annUrl').value = item.image && item.image.startsWith('http') ? item.image : '';
+                document.getElementById('annFormHeading').textContent = 'Edycja ogłoszenia';
+                document.getElementById('annSubmitBtn').textContent = 'Zapisz zmiany';
+                document.getElementById('cancelEditAnnBtn').classList.remove('hidden');
+                photoDataUrl = '';
+            };
+            window.delAnn = (id) => { if (hasElevatedRights()) saveAnns(loadAnns().filter(a => a.id !== id)); };
+
+            // Kopia zapasowa JSON
+            document.getElementById('exportBackupBtn').addEventListener('click', () => {
+                if (!hasElevatedRights()) return;
+                const backup = JSON.stringify({
+                    studio: 'NETIVOZA STUDIO',
+                    exportedAt: new Date().toISOString(),
+                    messages: loadMsgs(),
+                    announcements: loadAnns()
+                }, null, 2);
+                const blob = new Blob([backup], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'netivoza-studio-kopia.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                document.getElementById('backupStatus').textContent = '✓ Pobrano plik kopii zapasowej.';
+            });
+
+            document.getElementById('importBackupInput').addEventListener('change', (e) => {
+                if (!hasElevatedRights()) return;
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (Array.isArray(parsed.messages)) saveMsgs(parsed.messages);
+                        if (Array.isArray(parsed.announcements)) saveAnns(parsed.announcements);
+                        renderAdminMsgs();
+                        renderAdminAnns();
+                        document.getElementById('backupStatus').textContent = '✓ Przywrócono dane z kopii zapasowej.';
+                    } catch {
+                        document.getElementById('backupStatus').textContent = '⚠ Niepoprawny plik kopii JSON.';
+                    }
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            });
+
+            function esc(str) {
+                return String(str).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+            }
+        });
+    </script>
+</body>
+</html>
